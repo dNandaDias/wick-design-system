@@ -1,4 +1,11 @@
-# CRD DS workflow starter
+# Wick Design System
+
+> **Status: experimental, work in progress.**
+> Wick is the design system for Keep the Spark, and a personal learning project. Names, tokens and components may change without notice. Please don't rely on it in production.
+>
+> **Credits:** built from the [CRD DS workflow starter](https://github.com/nobody-wants-this/CRD-DS-workflow-starter) by Cassie Groos, as part of a d.AI monthly brief.
+>
+> **Licence:** MIT. See `LICENSE`. Provided as is, without warranty.
 
 The start of your own design system repo, context first. You write a **CRD** (Component
 Reference Document) for a component with Claude, then design the component in Figma using the

@@ -10,3 +10,7 @@ Your design system repo, built with the design system workflow kit (starter edit
   accessibility and the glossary
 
 Add your own notes below. Leave the import line above as it is.
+
+This repo is public. Before every commit or push, show the exact changes and wait for a yes. Never save personal details or content from other projects.
+
+For AI-powered components, also check `docs/design/ai-ux.md`.

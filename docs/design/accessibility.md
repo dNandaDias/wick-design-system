@@ -22,6 +22,42 @@ Keep them, tighten them, or add your own: a changed rule here applies to every c
 - **Disabled controls are exempt** from contrast, but must still read as disabled, and the
   reason a control is disabled should be findable.
 
+## Colour-blind safety
+
+- **Avoid pairs that look alike** with common colour vision differences, such as red with green or blue
+  with purple. Vary lightness as well as hue.
+- **Greyscale test**: view the design without colour. If any meaning disappears, add a second cue.
+- **Categories** that rely on colour start from a colour-blind-safe set, such as the Wong palette.
+
+## Cognitive and neurodivergent-inclusive design
+
+Based on W3C guidance on cognitive accessibility,
+[Making Content Usable](https://www.w3.org/TR/coga-usable/), and the
+[British Dyslexia Association style guide](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf).
+
+- **One task and one primary action per view.**
+- **Predictable**: the same component looks, behaves and means the same everywhere. No unstated
+  state changes or sudden layout shifts.
+- **Nothing competes for attention** next to the task: no autoplaying media or decorative
+  animation.
+- **Recognition over recall**: keep the question and the needed information visible while the
+  person answers.
+- **Plain language**, in short labelled chunks with real headings.
+- **Readable text**: left-aligned, never justified, with generous line spacing in paragraphs.
+
+## iOS (mobile first)
+
+These add to the rules above for native iOS. The web keyboard and semantics rules below apply
+when a component reaches the web.
+
+- **Targets at least 44×44 points**, even when the visible control is smaller.
+- **VoiceOver**: every control has a label, and announces its role and current value. Check on a
+  device.
+- **Dynamic Type**: text follows the person's text size setting, including the accessibility
+  sizes, without clipping. Start body text from the system default of 17 points.
+- **System settings are respected**: Reduce Motion, Increase Contrast, Reduce Transparency,
+  Differentiate Without Colour and Bold Text.
+
 ## Keyboard
 
 - **Everything works by keyboard**: every interactive element is reachable with Tab and

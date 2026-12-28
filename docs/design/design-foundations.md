@@ -126,6 +126,13 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+- **Role:** product design lead. Has shaped and approved design system work, but not built tokens or documentation hands-on. Explain the system-building ideas as they come up.
+- **Platforms:** mobile first, iOS for now, expandable to web later.
+- **First component:** Switch.
+- **Challenge style:** direct, with short reasons.
+
 ---
 
 # Part 2 · Working in Figma

@@ -1,11 +1,26 @@
 # Wick Design System
 
 > **Status: experimental, work in progress.**
-> Wick is the design system for Keep the Spark, and a personal learning project. Names, tokens and components may change without notice. Please don't rely on it in production.
+> Wick is the design system for Keep the Spark, and a personal lab project. Names, tokens and components may change without notice. Please don't rely on it in production.
 >
-> **Credits:** built from the [CRD DS workflow starter](https://github.com/nobody-wants-this/CRD-DS-workflow-starter) by Cassie Groos, as part of a d.AI monthly brief.
+> **Why:** I'm a product design lead. I've led product design teams that mostly used an established design system, and helped shape another that was built from scratch: I gave its team feedback, influenced its rules and was part of approving new components. Others did the hands-on tokens and documentation. With Wick I'm doing that work myself, to form my own view of how AI can make the workflow more agile, for example by easing documentation and automating accessibility checks.
+>
+> **Credits:** built from the [CRD DS workflow starter](https://github.com/nobody-wants-this/CRD-DS-workflow-starter) by Cassie Groos, as part of a d.AI monthly brief. Learning from Cassie's [video on context-first components](https://www.youtube.com/watch?v=K_hqjdLxZSI).
 >
 > **Licence:** MIT. See `LICENSE`. Provided as is, without warranty.
+>
+> **Designer:** [Portfolio](https://nandadias.com) · [LinkedIn](https://www.linkedin.com/in/nandadiasdesign/)
+
+## What I've added to the starter
+
+Drawn from my own design principles and Apple's iOS guidance, drafted with Claude:
+
+- **Richer [accessibility rules](docs/design/accessibility.md):** colour-blind safety, cognitive and
+  neurodivergent-inclusive design, readable text and iOS.
+- **New [AI UX rules](docs/design/ai-ux.md):** for AI-powered components, based on Microsoft and
+  Nielsen Norman Group guidance, because Keep the Spark uses AI.
+
+## About the starter
 
 The start of your own design system repo, context first. You write a **CRD** (Component
 Reference Document) for a component with Claude, then design the component in Figma using the

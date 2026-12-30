@@ -130,7 +130,7 @@ Each rule, and the question it raises for every new component.
 
 - **Role:** product design lead. Has shaped and approved design system work, but not built tokens or documentation hands-on. Explain the system-building ideas as they come up.
 - **Platforms:** mobile first, iOS for now, expandable to web later.
-- **First component:** Switch.
+- **First component:** Stage Card.
 - **Challenge style:** direct, with short reasons.
 
 ---

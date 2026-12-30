@@ -1,10 +1,10 @@
 ---
 id: stage-card
 name: Stage Card
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
-tier: core
+lifecycle: backlog
+tier: feature
 composition: basic
 category: navigation
 status:
@@ -36,7 +36,7 @@ card starts a different flow, so the person gets the guidance that fits their st
 **In scope:**
 
 * One stage per card, described by a title and a short body
-* The Screen look: tinted glass over a coloured background
+* Tinted glass over the Home background of Keep the Spark
 * Mobile first (iOS), then web
 
 **Out of scope:**
@@ -49,6 +49,7 @@ card starts a different flow, so the person gets the guidance that fits their st
 * **Container**: the glass surface, and the whole tap target
 * **Title**: names the stage
 * **Body**: describes the stage in the person's own words
+* **Overlay**: a layer in the title's colour that covers the container
 
 ## Functional requirements
 
@@ -60,17 +61,16 @@ card starts a different flow, so the person gets the guidance that fits their st
 * F6: The body is never truncated.
 * F7: At standard text sizes, the container has the same height whatever its text.
 * F8: At accessibility text sizes (the five largest in iOS), the container grows to fit its text.
-* F9: The container stops growing when it fills the visible space the screen gives it, except
-  under F11.
+* F9: The container stops growing at the maximum height its screen sets, except under F11.
 * F10: The title and body stop growing when the container stops growing.
 * F11: The title and body can always reach double their default size, even if the container then
   extends past the visible space.
 
 ## States
 
-* S1: Default: the container shows no overlay.
-* S2: Hover: an overlay in the title's colour covers the container, lighter than the pressed one.
-* S3: Pressed: an overlay in the title's colour covers the container.
+* S1: Default: the overlay is hidden.
+* S2: Hover: the overlay shows, lighter than when pressed.
+* S3: Pressed: the overlay shows.
 * S4: Pressed: the container shrinks slightly.
 * S5: Focus: the focus indicator surrounds the container.
 
@@ -81,8 +81,8 @@ card starts a different flow, so the person gets the guidance that fits their st
 * B2: A press cleared by B1 doesn't open the destination on release.
 * B3: With reduced motion on, the pressed container keeps its overlay and doesn't shrink.
 * B4: In Dark, the container uses a darker glass than in Light.
-* B5: With Reduce Transparency on, the container is a solid mint in place of the glass, in Light
-  and in Dark.
+* B5: With Reduce Transparency on, the container is a solid colour in place of the glass.
+* B6: That solid colour is darker in Dark than in Light.
 
 ## Content
 
@@ -93,8 +93,9 @@ card starts a different flow, so the person gets the guidance that fits their st
 ## Accessibility
 
 * A1: Assistive technology reads the container as one element.
-* A2: The accessible name is the title, a short pause, then the body.
+* A2: The accessible name is the title, a comma, then the body.
 * A3: The container has no accessibility hint.
+* A4: On iOS, VoiceOver announces the container as a button.
 
 ## Integration
 
@@ -105,6 +106,8 @@ card starts a different flow, so the person gets the guidance that fits their st
 ## Ruled out
 
 * **Disabled state**: every stage is always a valid answer.
+* **A selected state**: a person's stage can change, so each visit asks afresh.
+* **Other backgrounds**: the text is only checked for readability on Home.
 * **A height that always follows the text**: only four short cards use this component.
 * **Unlimited growth at the largest text sizes**: the card would no longer be fully visible.
 * **The same glass in Light and Dark**: a large bright card is tiring in the dark.
@@ -118,7 +121,10 @@ card starts a different flow, so the person gets the guidance that fits their st
 | Question | Owner | By | Status |
 |---|---|---|---|
 | How much movement counts as a wobble rather than a drag (B1)? It must be generous enough for someone with a tremor | Designer | Before build | Open |
-| Which tokens hold the glass, its darker version, the solid mint and the overlays? None exist yet | Designer | Before the Figma build | Open |
+| Which tokens hold the glass, its darker version, the two solid colours and the overlays? None exist yet | Designer | Before the Figma build | Open |
+| How wide is the card on the narrowest phone? This sets the text limits (C1, C2) | Designer | Before the Figma build | Open |
+| How does large text behave on the web? | Designer | Before web | Open |
+| Is the card a button or a link on the web? | Designer | Before web | Open |
 
 ## Notes
 
@@ -138,6 +144,8 @@ Starting values for the pressed state, to test in Figma: a 10% overlay and a shr
 * 2026-12-30: Hover is included now (S2), so the set of states is complete before web.
 * 2026-12-30: Double-size text wins over a fully visible card (F11), to meet WCAG 1.4.4 on small
   phones.
+* 2026-12-30: Text growth is capped (F10), an exception to the general text size rule, so the card
+  stays visible where it can.
 * 2026-12-30: Classified as navigation, not containers: its job is to start a flow, not to hold any
   content.
 
@@ -159,14 +167,11 @@ Starting values for the pressed state, to test in Figma: a 10% overlay and a shr
 
 * To ask where someone is, when each answer leads to a different flow
 
-**When not to use:**
-
-* To open a saved board: use Board Card (planned)
-
 **Patterns:**
 
 * Put the question in the screen's heading, such as "Where are you now?", and let each card be an
   answer
+* Let the screen scroll, so the text stays reachable when the card is taller than the screen (F11)
 
 **Content:**
 
@@ -176,4 +181,4 @@ Starting values for the pressed state, to test in Figma: a 10% overlay and a shr
 
 ## Gotchas
 
-* A swipe that starts on the card never opens it (B2), so a deck can sit around it safely
+* A swipe past the small tolerance never opens the card (B2), so a deck can sit around it safely

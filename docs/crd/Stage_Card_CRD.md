@@ -1,7 +1,7 @@
 ---
 id: stage-card
 name: Stage Card
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: backlog
 tier: feature
@@ -127,6 +127,12 @@ card starts a different flow, so the person gets the guidance that fits their st
 | Is the card a button or a link on the web? | Designer | Before web | Open |
 
 ## Notes
+
+The card already exists in the Keep the Spark web app. Its front card is the visual starting point.
+Where the app and this CRD differ, the CRD wins.
+
+In the app, the front card gets part of its mint from the cards behind it. A single card needs a
+stronger mint to look the same.
 
 Starting values for the pressed state, to test in Figma: a 10% overlay and a shrink to 98%.
 

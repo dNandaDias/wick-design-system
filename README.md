@@ -20,6 +20,23 @@ Drawn from my own design principles and Apple's iOS guidance, drafted with Claud
 - **New [AI UX rules](docs/design/ai-ux.md):** for AI-powered components, based on Microsoft and
   Nielsen Norman Group guidance, because Keep the Spark uses AI.
 
+## Starting from a product already under way
+
+Many products get a design system midway, and Keep the Spark is one of them. I had already designed
+and built it with Claude Code when I set up Wick. So my starting concept for the Stage Card was the
+card already in the app, not a new sketch.
+
+1. **Start from what exists:** the card's code and a recording of it in use.
+2. **Write the CRD:** what the card should do, and why.
+3. **Compare the two:** decide what to keep, change or add.
+4. **Rebuild it in Figma from the CRD:** in progress.
+
+| What I found in the app | What the CRD decides |
+|---|---|
+| At double text size, three of the four texts don't fit and would be cut off | The card grows and the screen scrolls |
+| The card has no hover or pressed look of its own | Both are defined |
+| The glass stays see-through when someone asks for less transparency | A solid colour replaces it |
+
 ## About the starter
 
 The start of your own design system repo, context first. You write a **CRD** (Component
